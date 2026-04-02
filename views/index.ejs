@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miho | Kalkulator By EAJ Core</title>
+    <link rel="icon" href="/img/eaj-fav.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .calc-card {
+            width: 320px;
+            background-color: #0c1524;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            color: white;
+            padding-bottom: 20px;
+        }
+        .display-screen {
+            padding: 40px 25px 20px 25px;
+            text-align: right;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        .formula-text { color: #81d4fa; font-size: 1.1rem; opacity: 0.8; min-height: 1.5rem; }
+        .main-display { font-size: 3rem; font-weight: 500; overflow: hidden; }
+        .pad-area {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            padding: 20px;
+        }
+        .btn-calc {
+            border: none;
+            background: transparent;
+            color: #b0bec5;
+            font-size: 1.4rem;
+            height: 60px;
+            width: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.2s;
+        }
+        .btn-calc:active { background: rgba(255,255,255,0.1); transform: scale(0.9); }
+        .text-red { color: #f28080; }
+        .text-blue { color: #81d4fa; }
+        .text-teal { color: #80cbc4; }
+        .btn-equals {
+            background-color: #26a69a;
+            color: white;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(38, 166, 154, 0.4);
+        }
+        .btn-equals:active { background-color: #1e867b; }
+        #hidden-input { display: none; }
+    </style>
+</head>
+<body>
+<img src="/img/eaj.png" alt="">
+<div class="calc-card">
+    <form action="/calculate" method="POST" id="calc-form">
+        <div class="display-screen">
+            <div class="formula-text" id="formula-view"><%= num1 %> <%= operation %> <%= num2 %></div>
+            <div class="main-display" id="display-view"><%= result || '0' %></div>
+        </div>
+
+        <input type="hidden" name="expression" id="expression-input">
+
+        <div class="pad-area">
+            <button type="button" class="btn-calc text-red" onclick="clearCalc()">C</button>
+            <button type="button" class="btn-calc text-blue" onclick="press('(')">( )</button>
+            <button type="button" class="btn-calc text-teal" onclick="press('%')">%</button>
+            <button type="button" class="btn-calc text-blue" onclick="press('/')">÷</button>
+
+            <button type="button" class="btn-calc" onclick="press('1')">1</button>
+            <button type="button" class="btn-calc" onclick="press('2')">2</button>
+            <button type="button" class="btn-calc" onclick="press('3')">3</button>
+            <button type="button" class="btn-calc text-blue" onclick="press('*')">×</button>
+
+            <button type="button" class="btn-calc" onclick="press('4')">4</button>
+            <button type="button" class="btn-calc" onclick="press('5')">5</button>
+            <button type="button" class="btn-calc" onclick="press('6')">6</button>
+            <button type="button" class="btn-calc text-blue" onclick="press('+')">+</button>
+
+            <button type="button" class="btn-calc" onclick="press('7')">7</button>
+            <button type="button" class="btn-calc" onclick="press('8')">8</button>
+            <button type="button" class="btn-calc" onclick="press('9')">9</button>
+            <button type="button" class="btn-calc text-blue" onclick="press('-')">-</button>
+
+            <button type="button" class="btn-calc" onclick="press('.')">.</button>
+            <button type="button" class="btn-calc" onclick="press('0')">0</button>
+            <button type="button" class="btn-calc" onclick="press('000')">000</button>
+            <button type="submit" class="btn-calc btn-equals">=</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    let currentInput = "";
+    const display = document.getElementById('display-view');
+    const hiddenInput = document.getElementById('expression-input');
+
+    function press(val) {
+        currentInput += val;
+        
+        let displayVisual = currentInput
+            .replace(/\*/g, "×")
+            .replace(/\//g, "÷");
+
+        display.innerText = displayVisual;
+        hiddenInput.value = currentInput;
+    }
+
+    function clearCalc() {
+        currentInput = "";
+        display.innerText = "0";
+        hiddenInput.value = "";
+        const formulaView = document.getElementById('formula-view');
+        if(formulaView) formulaView.innerText = "";
+    }
+</script>
+</body>
+</html>
